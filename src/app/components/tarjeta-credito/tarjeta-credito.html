@@ -1,0 +1,136 @@
+<div class="container mt-5">
+
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="titulo">TARJETA CREDITO</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="titulo">AGREGAR TARJETA</h5>
+
+                    <!-- FORMULARIO PARA AGREGAR TARJETA -->
+                    <form [formGroup]="form" (ngSubmit)="agregarTarjeta()">
+                        <div class="input-group input-group-lg mb-3">
+                            <span class="input-group-text">
+                                <i class="fas fa-user" [class.green-icon]="form.get('titular')?.valid"
+                                    [class.red-icon]="form.get('titular')?.invalid && form.get('titular')?.touched">
+                                </i>
+                            </span>
+                            <input formControlName="titular" type="text" class="form-control" placeholder="Titular">
+                        </div>
+
+                        <div class="input-group input-group-lg mb-3">
+                            <span class="input-group-text">
+                                <i class="fas fa-credit-card" [class.green-icon]="form.get('numeroTarjeta')?.valid"
+                                    [class.red-icon]="form.get('numeroTarjeta')?.invalid && form.get('numeroTarjeta')?.touched">
+                                </i>
+                            </span>
+                            <input formControlName="numeroTarjeta" maxlength="16" type="text" class="form-control"
+                                placeholder="Numero Tarjeta">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-7">
+                                <div class="input-group input-group-lg mb-3">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-calendar-alt"
+                                            [class.green-icon]="form.get('fechaExpiracion')?.valid"
+                                            [class.red-icon]="form.get('fechaExpiracion')?.invalid && form.get('fechaExpiracion')?.touched">
+                                        </i>
+                                    </span>
+                                    <input formControlName="fechaExpiracion" maxlength="5" type="text"
+                                        class="form-control" placeholder="MM/YY">
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="input-group input-group-lg mb-3">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-key" [class.green-icon]="form.get('cvv')?.valid"
+                                            [class.red-icon]="form.get('cvv')?.invalid && form.get('cvv')?.touched">
+                                        </i>
+                                    </span>
+                                    <input formControlName="cvv" maxlength="3" type="password" class="form-control"
+                                        placeholder="CVV">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button [disabled]="form.invalid || loading" type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-database"></i>&nbsp; 
+                                {{ loading ? 'Guardando...' : 'Aceptar' }}
+                            </button>
+                        </div>
+                    </form>
+                    <!-- FIN DEL FORMULARIO -->
+
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUMNA DERECHA -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="titulo">LISTADO DE TARJETAS</h5>
+
+                    <!-- MENSAJE DE CARGA -->
+                    <div *ngIf="loading" class="text-center p-3">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                        <p class="mt-2">Cargando tarjetas...</p>
+                    </div>
+
+                    <!-- MENSAJE SIN TARJETAS -->
+                    <div *ngIf="!loading && listTarjetas.length === 0" class="alert alert-info">
+                        No hay tarjetas registradas aún.
+                    </div>
+
+                    <!-- TABLA CON TARJETAS -->
+                    <table *ngIf="!loading && listTarjetas.length > 0" class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Titular</th>
+                                <th>Número</th>
+                                <th>Expira</th>
+                                <th>CVV</th>
+                                <th>Editar</th>
+                                <th>Eliminar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let tarjeta of listTarjetas; let i = index">
+                                <td>{{ tarjeta.titular }}</td>
+                                <td>{{ tarjeta.numeroTarjeta }}</td>
+                                <td>{{ tarjeta.fechaExpiracion }}</td>
+                                <td>{{ tarjeta.cvv }}</td>
+                                <td>
+                                    <i (click)="editarTarjeta(tarjeta)" class="far fa-edit text-info" 
+                                       style="cursor: pointer;" title="Editar"></i>
+                                </td>
+                                <td>
+                                    <i (click)="eliminarTarjeta(tarjeta.id)" class="far fa-trash-alt text-danger" 
+                                       style="cursor: pointer;" title="Eliminar"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
